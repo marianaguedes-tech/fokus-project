@@ -6,7 +6,7 @@ header img {
 }
 
 h1 {
-  font-family: "Unbounded", sans-serif;
+  font-family: var(--font-unbounded);
   font-weight: 700;
   padding: 24px;
   font-size: var(--text-subtitle);

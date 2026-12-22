@@ -139,10 +139,7 @@
 }
 
 /* Modificadores semânticos de função (opcional, para ajustes finos) */
-.start-button--pausar {
-  background: var(--linear-botoes);
-}
-
+.start-button--pausar,
 .start-button--salvar {
   background: var(--linear-botoes);
 }

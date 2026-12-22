@@ -20,7 +20,7 @@
     <title>Fokus</title>
   </head>
 
-  <body>
+  <body class="page" data-mode="1">
     <!-- LOGO -->
     <header>
       <img src="./public/Logo.png" alt="Logo Fokus" />
@@ -38,9 +38,10 @@
       <section class="timer">
         <div class="timer-list" role="tablist" aria-label="tipo de timer">
           <button
-            class="timer-list-type"
+            class="timer-list-type timer-list-type--ativo"
             role="tab"
             type="button"
+            data-mode="1"
             aria-selected="true"
           >
             Foco
@@ -50,6 +51,7 @@
             class="timer-list-type"
             role="tab"
             type="button"
+            data-mode="2"
             aria-selected="false"
           >
             Descanso curto
@@ -59,6 +61,7 @@
             class="timer-list-type"
             role="tab"
             type="button"
+            data-mode="3"
             aria-selected="false"
           >
             Descanso longo

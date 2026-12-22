@@ -50,11 +50,22 @@
 }
 
 body {
-  background-image: url("/public/Background-linhas.png"), var(--linear-roxo);
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
   display: flex;
   flex-direction: column;
   color: var(--cor-branco);
+}
+
+body[data-mode="1"] {
+  background-image: url("/public/Background-linhas.png"), var(--linear-roxo);
+}
+
+body[data-mode="2"] {
+  background-image: url("/public/Background-linhas.png"), var(--linear-verde);
+}
+
+body[data-mode="3"] {
+  background-image: url("/public/Background-linhas.png"), var(--linear-azul);
 }
