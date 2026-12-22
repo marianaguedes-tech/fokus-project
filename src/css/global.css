@@ -60,7 +60,7 @@ body {
 
 body[data-mode="1"] {
   background-image: url("/public/Background-linhas.png"), var(--linear-roxo);
-}
+  }
 
 body[data-mode="2"] {
   background-image: url("/public/Background-linhas.png"), var(--linear-verde);

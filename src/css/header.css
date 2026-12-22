@@ -5,6 +5,14 @@ header img {
   margin: 40px auto;
 }
 
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+}
+
 h1 {
   font-family: var(--font-unbounded);
   font-weight: 700;
@@ -18,9 +26,25 @@ h1 span {
   font-weight: 200;
 }
 
-.banner img {
+.banner-img {
   display: block;
   margin: 0 auto;
   width: 316px;
   height: 266px;
+  background-image: url("/public/imagem-foco.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
+
+body.page[data-mode="1"] .banner-img {
+background-image: url("../public/imagem-foco.png");
+} 
+
+body.page[data-mode="2"] .banner-img {
+background-image: url("../public/imagem-descanso-curto.png");
+} 
+
+body.page[data-mode="3"] .banner-img {
+background-image: url("../public/imagem-descanso-longo.png");
+} 

@@ -2,6 +2,14 @@ const buttonOption = document.querySelectorAll(".timer-list-type");
 
 const page = document.querySelector(".page");
 
+const modeImage = document.querySelector(".banner-img");
+
+const modeLabels = {
+  1: "Ilustração do modo de foco",
+  2: "Ilustração do descanso curto",
+  3: "Ilustração do descanso longo",
+};
+
 let mode = 1;
 
 // ATIVA OS BOTOES DE OPÇAO DO TIMER
@@ -12,13 +20,13 @@ buttonOption.forEach((tab) => {
     console.log("Elemento clicado", clickTab);
 
     // SELECIONA A OPCAO DO TIMER
-    mode = clickTab.dataset.mode;
+    mode = clickTab.dataset.mode || '1';
 
     // MUDA O TEMPLATE DA PAGINA
     page.dataset.mode = mode;
     console.log("novo modo", mode);
 
-    // HABILITA OS BOTÕES DA OPCAO DO TIMER
+    // DESABILITA OS BOTÕES DA OPCAO DO TIMER
     buttonOption.forEach((list) => {
       list.disable = false;
       list.classList.remove("timer-list-type--ativo");
