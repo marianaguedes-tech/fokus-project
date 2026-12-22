@@ -1,56 +1,99 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&family=Unbounded:wght@200;400;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- FAVICON -->
-    <link rel="icon" href="./img/logo_favicons/Favicon-2.png" />
+    <link rel="icon" href="./public/Favicon-2.png" />
     <!-- CSS -->
     <link rel="stylesheet" href="./src/style.css" />
 
     <title>Fokus</title>
   </head>
 
-  <body>
+  <body class="page" data-mode="1">
     <!-- LOGO -->
     <header>
-      <img src="/public/Logo.png" alt="" />
+      <img src="./public/Logo.png" alt="Logo Fokus" />
     </header>
 
     <main>
       <!-- HERO -->
       <section class="banner">
-        <h1>Otimize sua produtividade, mergulhe no que importa</h1>
+        <h1><span>Otimize sua produtividade,</span> mergulhe no que importa</h1>
 
-        <img src="/public/Imagem foco.png" alt="" />
+        <div
+          class="banner-img"
+          role="img"
+          aria-label="Ilustração do modo de foco"
+        ></div>
       </section>
 
       <!-- TIMER -->
       <section class="timer">
-        <div role="tablist" aria-label="tipo de timer">
-          <button role="tab" type="button" aria-selected="true">Foco</button>
+        <div class="timer-list" role="tablist" aria-label="tipo de timer">
+          <button
+            class="timer-list-type timer-list-type--ativo"
+            role="tab"
+            type="button"
+            data-mode="1"
+            aria-selected="true"
+          >
+            Foco
+          </button>
 
-          <button role="tab" type="button" aria-selected="false">
+          <button
+            class="timer-list-type"
+            role="tab"
+            type="button"
+            data-mode="2"
+            aria-selected="false"
+          >
             Descanso curto
           </button>
 
-          <button role="tab" type="button" aria-selected="false">
+          <button
+            class="timer-list-type"
+            role="tab"
+            type="button"
+            data-mode="3"
+            aria-selected="false"
+          >
             Descanso longo
           </button>
         </div>
 
-        <span role="timer" aria-live="polite" aria-label="tempo restante">00:05</span>
+        <span
+          class="cronometro"
+          role="timer"
+          aria-live="polite"
+          aria-label="tempo restante"
+          >00:05</span
+        >
 
-        <label for="">
-          <input type="checkbox" id="toogle-music"> Música
+        <label class="music">
+          <input class="music__checkbox" type="checkbox" id="toggle-music" />
+          Música
         </label>
 
-        <button>Começar</button>
+        <button class="start-button">
+          <img class="button-icon" src="./public/icons/play_arrow.png" alt="" />
+
+          <span class="button-text">Começar</span>
+        </button>
       </section>
 
-  
+      <!-- TAREFAS -->
+      <section>0</section>
     </main>
 
     <script type="module" src="/src/main.js"></script>
