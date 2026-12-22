@@ -5,10 +5,54 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- FAVICON -->
+    <link rel="icon" href="./img/logo_favicons/Favicon-2.png" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="./src/style.css" />
+
     <title>Fokus</title>
   </head>
 
   <body>
+    <!-- LOGO -->
+    <header>
+      <img src="/public/Logo.png" alt="" />
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="banner">
+        <h1>Otimize sua produtividade, mergulhe no que importa</h1>
+
+        <img src="/public/Imagem foco.png" alt="" />
+      </section>
+
+      <!-- TIMER -->
+      <section class="timer">
+        <div role="tablist" aria-label="tipo de timer">
+          <button role="tab" type="button" aria-selected="true">Foco</button>
+
+          <button role="tab" type="button" aria-selected="false">
+            Descanso curto
+          </button>
+
+          <button role="tab" type="button" aria-selected="false">
+            Descanso longo
+          </button>
+        </div>
+
+        <span role="timer" aria-live="polite" aria-label="tempo restante">00:05</span>
+
+        <label for="">
+          <input type="checkbox" id="toogle-music"> Música
+        </label>
+
+        <button>Começar</button>
+      </section>
+
+  
+    </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
