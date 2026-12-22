@@ -1,0 +1,59 @@
+/* VARIÁVEIS (CORES, TIPOGRAFIA E ESPAÇAMENTOS)*/
+:root {
+  /* Paleta de Cores Base */
+  --cor-branco: #ffffff;
+  --cor-preto: #000000;
+  --cor-lilas: #b872ff;
+  --cor-azul-profundo: #01080e;
+  --cor-azul-medio: #041832;
+  --cor-azul-royal: #144480;
+  --cor-check: #02cda1;
+
+  /* Gradientes */
+  --linear-roxo: linear-gradient(180deg, #8b1ff8 0%, #041832 48%, #01080e 100%);
+  --linear-verde: linear-gradient(
+    180deg,
+    #0f725c 0%,
+    #041832 48%,
+    #01080e 100%
+  );
+  --linear-azul: linear-gradient(180deg, #1875e9 0%, #041832 48%, #01080e 100%);
+  --linear-botoes: linear-gradient(180deg, #b872ff 0%, #144480 100%);
+
+  /* Fontes */
+  --font-unbounded: 'Unbounded', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+
+  /* Escala Tipográfica */
+  --text-display: 78px;
+  --text-heading-large: 54px;
+  --text-heading: 44px;
+  --text-heading-small: 38px;
+  --text-subtitle-large: 32px;
+  --text-subtitle: 26px;
+  --text-paragraph-large: 22px;
+  --text-paragraph: 18px;
+  --text-paragraph-small: 16px;
+  --text-label: 12px;
+
+  /* Alturas de linha */
+  --height-titulo: 100%;
+  --height-texto: 150%;
+}
+
+/* RESET E ESTILOS GLOBAIS */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-image: url(../public/Background-linhas.png), var(--linear-roxo);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  color: var(--cor-branco);
+}
