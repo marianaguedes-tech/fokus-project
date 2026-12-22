@@ -8,6 +8,7 @@
   --cor-azul-medio: #041832;
   --cor-azul-royal: #144480;
   --cor-check: #02cda1;
+  --cor-switch: #1b293b;
 
   /* Gradientes */
   --linear-roxo: linear-gradient(180deg, #8b1ff8 0%, #041832 48%, #01080e 100%);
@@ -48,8 +49,9 @@
   padding: 0;
 }
 
+
 body {
-  background-image: url(../public/Background-linhas.png), var(--linear-roxo);
+  background-image: url("../public/Background-linhas.png"), var(--linear-roxo);
   background-repeat: no-repeat;
   background-position: center top;
   background-size: cover;
@@ -57,3 +59,5 @@ body {
   flex-direction: column;
   color: var(--cor-branco);
 }
+
+

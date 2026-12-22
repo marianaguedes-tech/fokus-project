@@ -1,0 +1,148 @@
+.timer {
+  width: 312px;
+  height: 324px;
+  margin: 48px auto 0;
+  padding: 24px;
+  border-radius: 32px;
+  border: 2px solid var(--cor-azul-royal);
+  background-color: color-mix(in srgb, var(--cor-azul-royal) 30%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* LISTA DE OPCÕES */
+.timer-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.timer-list-type {
+  font-family: var(--font-montserrat);
+  font-size: var(--text-label);
+  color: var(--cor-branco);
+  line-height: var(--height-texto);
+  font-weight: 400;
+  padding: 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  outline: none;
+  border: none;
+  background-color: transparent;
+}
+
+/* Ativa opção de timer */
+.timer-list-type--ativo {
+  background-color: var(--cor-azul-royal);
+  font-weight: 700;
+}
+
+/* CRONOMETRO */
+.cronometro {
+  margin: 32px 0;
+  font-family: var(--font-unbounded);
+  font-size: var(--text-heading-large);
+  font-weight: 600;
+  line-height: var(--height-texto);
+  text-align: center;
+}
+
+/* MUSICA */
+.music {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph);
+  color: var(--cor-branco);
+  line-height: var(--height-texto);
+  font-weight: 400;
+}
+
+/* Switch */
+.music__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 60px;
+  height: 32px;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Switch (desligado) */
+.music__checkbox::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 32px;
+  border-radius: 24px;
+  background-color: var(--cor-switch);
+  transition: background-color 0.25s ease;
+}
+
+/* Círculo branco deslizante */
+.music__checkbox::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--cor-branco);
+  transition: transform 0.25s ease;
+}
+
+/* Switch (ligado) */
+.music__checkbox:checked::before {
+  background-color: var(--cor-lilas);
+}
+
+.music__checkbox:checked::after {
+  transform: translateX(28px);
+}
+
+/* Botão Principal */
+.start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 180px;
+  height: 40px;
+  margin: 24px auto 0;
+  border-radius: 32px;
+  border: transparent;
+  background: var(--linear-botoes);
+  color: var(--cor-branco);
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph);
+  font-weight: 600;
+  line-height: var(--height-texto);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    filter 0.2s ease,
+    transform 0.15s ease;
+}
+
+.button-icon {
+  width: 24px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Modificadores semânticos de função (opcional, para ajustes finos) */
+.start-button--pausar {
+  background: var(--linear-botoes);
+}
+
+.start-button--salvar {
+  background: var(--linear-botoes);
+}

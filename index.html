@@ -14,7 +14,7 @@
     />
 
     <!-- FAVICON -->
-    <link rel="icon" href="./img/logo_favicons/Favicon-2.png" />
+    <link rel="icon" href="./public/Favicon-2.png" />
     <!-- CSS -->
     <link rel="stylesheet" href="./src/style.css" />
 
@@ -37,27 +37,53 @@
 
       <!-- TIMER -->
       <section class="timer">
-        <div role="tablist" aria-label="tipo de timer">
-          <button role="tab" type="button" aria-selected="true">Foco</button>
+        <div class="timer-list" role="tablist" aria-label="tipo de timer">
+          <button
+            class="timer-list-type"
+            role="tab"
+            type="button"
+            aria-selected="true"
+          >
+            Foco
+          </button>
 
-          <button role="tab" type="button" aria-selected="false">
+          <button
+            class="timer-list-type"
+            role="tab"
+            type="button"
+            aria-selected="false"
+          >
             Descanso curto
           </button>
 
-          <button role="tab" type="button" aria-selected="false">
+          <button
+            class="timer-list-type"
+            role="tab"
+            type="button"
+            aria-selected="false"
+          >
             Descanso longo
           </button>
         </div>
 
-        <span role="timer" aria-live="polite" aria-label="tempo restante"
+        <span
+          class="cronometro"
+          role="timer"
+          aria-live="polite"
+          aria-label="tempo restante"
           >00:05</span
         >
 
-        <label for="">
-          <input type="checkbox" id="toogle-music" /> Música
+        <label class="music">
+          <input class="music__checkbox" type="checkbox" id="toogle-music" />
+          Música
         </label>
 
-        <button>Começar</button>
+        <button class="start-button">
+          <img class="button-icon" src="./public/icones/play_arrow.png" alt="">
+
+          <span class="button-text">Começar</span>
+          </button>
       </section>
     </main>
 
