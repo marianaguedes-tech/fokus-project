@@ -93,7 +93,146 @@
       </section>
 
       <!-- TAREFAS -->
-      <section>0</section>
+      <section>
+        <p>#Em andamento:</p>
+        <h2>Nome da tarefa em andamento</h2>
+
+        <hr />
+
+        <div>
+          <h2>Lista de tarefas:</h2>
+
+          <details class="task-menu">
+            <summary class="trigger">
+              <span class="icon" aria-hidden="true"></span>
+            </summary>
+
+            <ul class="list" role="menu">
+              <li class="item" role="none">
+                <button type="button" class="task-button" role="menuitem">
+                  <span class="icon" aria-hidden="true"></span>
+                  Limpar tarefas concluídas
+                </button>
+              </li>
+
+              <li class="task-menu-item" role="none">
+                <button type="button" class="task-button" role="menuitem">
+                  <span class="icon" aria-hidden="true"></span>
+                  Limpar todas as tarefas
+                </button>
+              </li>
+            </ul>
+          </details>
+        </div>
+
+        <ul class="task-list">
+          <li class="task-list-item task-list-item--complete">
+            <button type="button" class="task-list-status" aria-pressed="true">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="12" />
+                <path
+                  d="M9 16.1719L19.5938 5.57812L21 6.98438L9 18.9844L3.42188 13.4062L4.82812 12L9 16.1719Z"
+                />
+              </svg>
+            </button>
+
+            <p class="task-list-description">Tarefa concluída</p>
+
+            <button type="button" class="task-list-edit">
+              <span class="icon-task" aria-hidden="true"></span>
+            </button>
+          </li>
+
+          <li class="task-list-item">
+            <button type="button" class="task-list-status" aria-pressed="false">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="12" />
+                <path
+                  d="M9 16.1719L19.5938 5.57812L21 6.98438L9 18.9844L3.42188 13.4062L4.82812 12L9 16.1719Z"
+                />
+              </svg>
+            </button>
+
+            <p class="task-list-description">Tarefa pendente</p>
+
+            <button type="button" class="task-list-edit">
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+          </li>
+
+          <li class="task-list-item">
+            <button type="button" class="task-list-status" aria-pressed="false">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="12" />
+
+                <path
+                  d="M9 16.1719L19.5938 5.57812L21 6.98438L9 18.9844L3.42188 13.4062L4.82812 12L9 16.1719Z"
+                />
+              </svg>
+            </button>
+
+            <p class="task-list-description">Tarefa pendente</p>
+
+            <button type="button" class="task-list-edit">
+              <span class="icon" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <form class="task-form">
+          <label class="form-label" for="task-input">Adicionando tarefa</label>
+
+          <textarea
+            class="form-textarea"
+            id="task-input"
+            name="task"
+            required
+            placeholder="No que você está trabalhando?"
+          ></textarea>
+
+          <div class="form-footer">
+            <button type="button" class="form-button">
+              <span class="icon" aria-hidden="true"></span>
+              Deletar
+            </button>
+
+            <span class="form-spacer"></span>
+
+            <button type="button" class="form-button">
+              <span class="icon" aria-hidden="true"></span>
+              Cancelar
+            </button>
+
+            <button type="submit" class="form-button form-button--confirm">
+              <span class="icon" aria-hidden="true"></span>
+              Salvar
+            </button>
+          </div>
+        </form>
+
+        <button type="button" class="add-task-button">
+          <span class="icon" aria-hidden="true"></span>
+          Adicionar nova tarefa
+        </button>
+      </section>
     </main>
 
     <script type="module" src="/src/main.js"></script>
