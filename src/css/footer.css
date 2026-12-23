@@ -18,3 +18,26 @@ footer p {
   color: #b6b6b6;
 }
 
+/* TABLET (768px) */
+@media (min-width: 768px) {
+  footer {
+    padding: 32px 48px;
+  }
+
+  footer p {
+    width: auto;
+    max-width: 618px;
+    font-size: var(--text-paragraph);
+  }
+}
+
+/* DESKTOP (1440px) */
+@media (min-width: 1440px) {
+  footer {
+    padding: 36px 80px;
+  }
+
+  footer p {
+    max-width: 760px;
+  }
+}

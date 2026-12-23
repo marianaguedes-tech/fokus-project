@@ -14,7 +14,12 @@
 
   /* Gradientes */
   --linear-roxo: linear-gradient(180deg, #8b1ff8 0%, #041832 48%, #01080e 100%);
-  --linear-verde: linear-gradient(180deg,#0f725c 0%, #041832 48%, #01080e 100%);
+  --linear-verde: linear-gradient(
+    180deg,
+    #0f725c 0%,
+    #041832 48%,
+    #01080e 100%
+  );
   --linear-azul: linear-gradient(180deg, #1875e9 0%, #041832 48%, #01080e 100%);
   --linear-botoes: linear-gradient(180deg, #b872ff 0%, #144480 100%);
 
@@ -57,7 +62,7 @@ body {
 
 body[data-mode="1"] {
   background-image: url("/public/Background-linhas.png"), var(--linear-roxo);
-  }
+}
 
 body[data-mode="2"] {
   background-image: url("/public/Background-linhas.png"), var(--linear-verde);
@@ -65,4 +70,40 @@ body[data-mode="2"] {
 
 body[data-mode="3"] {
   background-image: url("/public/Background-linhas.png"), var(--linear-azul);
+}
+
+/* TABLET (768px) */
+@media (min-width: 768px) {
+  :root {
+    --text-display: 96px;
+    --text-heading-large: 64px;
+    --text-heading: 52px;
+    --text-heading-small: 42px;
+  }
+
+  body {
+    font-size: var(--text-paragraph);
+    background-size:
+      100% auto,
+      cover;
+  }
+}
+
+/* DESKTOP (1440px) */
+@media (min-width: 1440px) {
+  :root {
+    --text-display: 112px;
+    --text-heading-large: 74px;
+    --text-heading: 58px;
+    --text-heading-small: 46px;
+  }
+
+  body {
+    background-position:
+      center top,
+      center center;
+    background-size:
+      1440px auto,
+      cover;
+  }
 }
