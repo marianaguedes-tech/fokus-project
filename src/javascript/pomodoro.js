@@ -66,6 +66,6 @@ buttonOption.forEach((tab) => {
       modeTitle.innerHTML = `<span>${message.prefix}</span> ${message.main}`;
     }
 
-    resetTimer(mode)
+    resetTimer(mode);
   });
 });
