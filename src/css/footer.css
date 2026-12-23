@@ -1,0 +1,20 @@
+footer {
+  width: 100%;
+  padding: 28px 24px;
+  background-color: var(--cor-azul-profundo);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  width: 312px;
+  margin: 0;
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph-small);
+  font-weight: 400;
+  line-height: var(--height-texto);
+  text-align: center;
+  color: #b6b6b6;
+}
+
