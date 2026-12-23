@@ -1,3 +1,6 @@
+// IMPORTA O REST DO TIMER
+import { resetTimer } from "./timer";
+
 const buttonOption = document.querySelectorAll(".timer-list-type");
 const page = document.querySelector(".page");
 const modeImage = document.querySelector(".banner-img");
@@ -62,5 +65,7 @@ buttonOption.forEach((tab) => {
     if (modeTitle && message) {
       modeTitle.innerHTML = `<span>${message.prefix}</span> ${message.main}`;
     }
+
+    resetTimer(mode)
   });
 });
