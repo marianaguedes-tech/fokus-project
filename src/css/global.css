@@ -9,15 +9,12 @@
   --cor-azul-royal: #144480;
   --cor-check: #02cda1;
   --cor-switch: #1b293b;
+  --cor-tarefa: #80878f;
+  --cor-tarefa-concluida: #046f66;
 
   /* Gradientes */
   --linear-roxo: linear-gradient(180deg, #8b1ff8 0%, #041832 48%, #01080e 100%);
-  --linear-verde: linear-gradient(
-    180deg,
-    #0f725c 0%,
-    #041832 48%,
-    #01080e 100%
-  );
+  --linear-verde: linear-gradient(180deg,#0f725c 0%, #041832 48%, #01080e 100%);
   --linear-azul: linear-gradient(180deg, #1875e9 0%, #041832 48%, #01080e 100%);
   --linear-botoes: linear-gradient(180deg, #b872ff 0%, #144480 100%);
 

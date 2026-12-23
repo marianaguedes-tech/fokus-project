@@ -1,0 +1,276 @@
+.tasks {
+  width: 360px;
+  margin: 32px auto 64px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  color: var(--cor-branco);
+}
+
+/* TAREFA EM ANDAMENTO */
+.tasks-progress {
+  text-align: center;
+}
+
+.tasks-progress p {
+  font-family: var(--font-montserrat);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: var(--height-titulo);
+}
+
+.tasks-progress h2 {
+  margin-top: 16px;
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph);
+  font-weight: 600;
+  line-height: var(--height-texto);
+}
+
+.tasks hr {
+  border: none;
+  height: 1px;
+  margin: 32px 0 40px;
+  background-color: var(--cor-azul-royal);
+}
+
+/* TAREGA GERAL */
+.task-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.task-container h2 {
+  font-family: var(--font-unbounded);
+  font-size: var(--text-subtitle);
+  font-weight: 400;
+  line-height: var(--height-titulo);
+  margin-right: 32px;
+}
+
+/* ICONE MENU */
+.task-menu .trigger {
+  list-style: none;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: url("/public/icons/more_vert lilás.png");
+}
+
+.task-menu .list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  height: 96px;
+  padding: 16px;
+  list-style: none;
+  border-radius: 8px;
+  background-color: var(--cor-azul-medio);
+  border: 1px solid var(--cor-azul-royal);
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  border: none;
+  background: transparent;
+  color: var(--cor-branco);
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph-small);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* LISTA DE TAREFA */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* BOTAO TAREFA  */
+.task-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 18px 8px;
+  border-radius: 8px;
+  background-color: var(--cor-tarefa);
+  color: var(--cor-azul-profundo);
+}
+
+.task-list-item--complete {
+  background-color: var(--cor-tarefa-concluida);
+  color: var(--cor-azul-profundo);
+}
+
+/* ICONE CONCLUIR DA TAREFA  */
+.task-list-status {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.task-list-status .icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: url("/public/icons/Check_branco.png") center / contain no-repeat;
+}
+
+.task-list-item--complete .task-list-status .icon,
+.task-list-status[aria-pressed="true"] .icon {
+  background-image: url("/public/icons/Check_verde.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+/* TEXTO BOTAO TAREFA */
+.task-list-description {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph-small);
+  font-weight: 600;
+  line-height: var(--height-texto);
+  color: var(--cor-azul-profundo);
+}
+
+/* ICONE EDITAR TAREFA  */
+.task-list-edit {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--cor-azul-profundo);
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.task-list-edit .icon,
+.task-list-edit .icon-task {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: url("/public/icons/edit.png") center / contain no-repeat;
+}
+
+/* FORMULARIO  */
+.task-form {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 8px;
+  background-color: var(--cor-tarefa);
+  color: var(--cor-azul-profundo);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-label {
+  font-family: var(--font-unbounded);
+  font-size: var(--text-subtitle);
+  font-weight: 400;
+  line-height: var(--height-titulo);
+  color: var(--cor-azul-profundo);
+}
+
+.form-textarea {
+  width: 100%;
+  height: 120px;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  resize: vertical;
+  background-color: #98a0a8;
+  color: var(--cor-azul-profundo);
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph);
+  font-weight: 400;
+  line-height: var(--height-texto);
+}
+
+.form-textarea::placeholder {
+  color: #373737;
+}
+
+.form-textarea:focus-visible {
+  outline: 2px solid var(--cor-branco);
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cor-azul-profundo);
+  font-family: var(--font-montserrat);
+  font-size: var(--text-label);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.form-button--confirm {
+  padding: 10px 16px;
+  border-radius: 32px;
+  background-color: var(--cor-azul-profundo);
+  color: var(--cor-branco);
+}
+
+/* BOTAO ADICIONAR NOVA TAREFA */
+.add-task-button {
+  width: 100%;
+  margin-top: 40px;
+  padding: 10px 20px;
+  border-radius: 32px;
+  border: 2px solid var(--cor-lilas);
+  background-color: transparent;
+  color: var(--cor-lilas);
+  font-family: var(--font-montserrat);
+  font-size: var(--text-paragraph);
+  font-weight: 600;
+  line-height: var(--height-texto);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ICONE ADICIONAR TAREFA */
+.add-task-button .icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: url("/public/icons/Add_lilás.png") center / contain no-repeat;
+}
