@@ -107,11 +107,23 @@
   border-radius: 8px;
   background-color: var(--cor-tarefa);
   color: var(--cor-azul-profundo);
+  transition:
+    border-color 0.2s ease,
+    outline-color 0.2s ease,
+    filter 0.2s ease;
 }
 
 .task-list-item--complete {
   background-color: var(--cor-tarefa-concluida);
   color: var(--cor-azul-profundo);
+}
+
+.task-list-item:hover,
+.task-list-item:focus-within,
+.task-list-item--active {
+  border-color: var(--cor-azul-profundo);
+  outline: 2px solid var(--cor-branco);
+  filter: brightness(1.04);
 }
 
 /* ICONE CONCLUIR DA TAREFA  */
