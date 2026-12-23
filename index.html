@@ -37,7 +37,7 @@
     />
 
     <!-- FAVICON -->
-    <link rel="icon" href="./public/Favicon-2.png" />
+    <link rel="icon" href="/Favicon-2.png" />
     <!-- CSS -->
     <link rel="stylesheet" href="./src/style.css" />
 
@@ -46,21 +46,17 @@
   </head>
 
   <body class="page" data-mode="1">
-    <a class="skip-link" href="#conteudo-principal"
-      >Pular para o conteúdo principal</a
-    >
-
     <!-- LOGO -->
     <header>
-      <a href="#conteudo-principal" aria-label="Fokus — Início">
-        <img src="./public/Logo.png" alt="Logo Fokus" />
-      </a>
+      <img src="/Logo.png" alt="Logo Fokus" />
     </header>
 
     <main>
       <!-- HERO -->
       <section class="banner" aria-labelledby="titulo-hero">
-        <h1><span>Otimize sua produtividade,</span> mergulhe no que importa</h1>
+        <h1 id="titulo-hero">
+          <span>Otimize sua produtividade,</span> mergulhe no que importa
+        </h1>
 
         <div
           class="banner-img"
@@ -73,6 +69,7 @@
       <section class="timer" aria-label="Cronômetro">
         <div class="timer-list" role="tablist" aria-label="Tipo de timer">
           <button
+            id="tab-foco"
             class="timer-list-type timer-list-type--ativo"
             role="tab"
             type="button"
@@ -84,6 +81,7 @@
           </button>
 
           <button
+            id="tab-descanso-curto"
             class="timer-list-type"
             role="tab"
             type="button"
@@ -95,6 +93,7 @@
           </button>
 
           <button
+            id="tab-descanso-longo"
             class="timer-list-type"
             role="tab"
             type="button"
@@ -107,14 +106,16 @@
         </div>
 
         <span
+          id="cronometro-display"
           class="cronometro"
           role="timer"
           aria-live="polite"
-          aria-label="tempo restante"
+          aria-atomic="true"
+          aria-label="Tempo restante"
           >00:05</span
         >
 
-        <label class="music">
+        <label class="music" for="toggle-music">
           <input
             class="music__checkbox"
             type="checkbox"
@@ -125,24 +126,33 @@
           Música
         </label>
 
-        <button class="start-button" aria-label="Começar cronômetro">
-          <img class="button-icon" src="./public/icons/play_arrow.png" alt="" aria-hidden="true" />
+        <button
+          type="button"
+          class="start-button"
+          aria-label="Começar cronômetro"
+        >
+          <img
+            class="button-icon"
+            src="/icons/play_arrow.png"
+            alt=""
+            aria-hidden="true"
+          />
 
           <span class="button-text">Começar</span>
         </button>
       </section>
 
       <!-- TAREFAS -->
-      <section class="tasks" aria-label="Gerenciador de tarefas">
+      <section class="tasks" aria-labelledby="titulo-tarefas">
         <div class="tasks-progress">
-          <p>#Em andamento:</p>
-          <h2>Nome da tarefa em andamento</h2>
+          <p id="label-andamento">#Em andamento:</p>
+          <h2 aria-labelledby="label-andamento">Nome da tarefa em andamento</h2>
         </div>
 
-        <hr />
+        <hr aria-hidden="true" />
 
         <div class="task-container">
-          <h2>Lista de tarefas</h2>
+          <h2 id="titulo-tarefas">Lista de tarefas</h2>
 
           <!-- ICONE MENU -->
           <details class="task-menu">
@@ -153,7 +163,7 @@
             <ul class="list" role="menu" aria-label="Ações da lista de tarefas">
               <li class="task-menu-item" role="none">
                 <button type="button" class="menu-button" role="menuitem">
-                  <img src="./public/icons/check.png" alt="" />
+                  <img src="/icons/check.png" alt="" aria-hidden="true" />
                   <span class="menu-list" aria-hidden="true"></span>
                   Limpar tarefas concluídas
                 </button>
@@ -161,7 +171,7 @@
 
               <li class="task-menu-item" role="none">
                 <button type="button" class="menu-button" role="menuitem">
-                  <img src="./public/icons/delete (1).png" alt="" />
+                  <img src="/icons/delete (1).png" alt="" aria-hidden="true" />
                   <span class="menu-list" aria-hidden="true"></span>
                   Limpar todas as tarefas
                 </button>
@@ -188,7 +198,6 @@
               type="button"
               class="task-list-edit"
               aria-label="Editar tarefa: Tarefa concluída"
-              title="Editar tarefa"
             >
               <span class="icon-task" aria-hidden="true"></span>
             </button>
@@ -210,17 +219,18 @@
               type="button"
               class="task-list-edit"
               aria-label="Editar tarefa: Tarefa pendente"
-              title="Editar tarefa"
             >
               <span class="icon" aria-hidden="true"></span>
             </button>
           </li>
 
-          <li
-            class="task-list-item"
-            aria-label="Marcar 'Tarefa pendente' como concluída"
-          >
-            <button type="button" class="task-list-status" aria-pressed="false">
+          <li class="task-list-item">
+            <button
+              type="button"
+              class="task-list-status"
+              aria-pressed="false"
+              aria-label="Marcar 'Tarefa pendente' como concluída"
+            >
               <span class="icon" aria-hidden="true"></span>
             </button>
 
@@ -230,7 +240,6 @@
               type="button"
               class="task-list-edit"
               aria-label="Editar tarefa: Tarefa pendente"
-              title="Editar tarefa"
             >
               <span class="icon" aria-hidden="true"></span>
             </button>
@@ -255,7 +264,7 @@
               class="form-button"
               aria-label="Deletar tarefa"
             >
-              <img src="/public/icons/delete_outline.png" alt="" />
+              <img src="/icons/delete_outline.png" alt="" aria-hidden="true" />
               <span class="icon" aria-hidden="true"></span>
               Deletar
             </button>
@@ -265,7 +274,7 @@
               class="form-button"
               aria-label="Cancelar edição ou adição de tarefa"
             >
-              <img src="/public/icons/close.png" alt="" />
+              <img src="/icons/close.png" alt="" aria-hidden="true" />
               <span class="icon" aria-hidden="true"></span>
               Cancelar
             </button>
@@ -275,7 +284,7 @@
               class="form-button form-button--confirm"
               aria-label="Salvar tarefa"
             >
-              <img src="/public/icons/save.png" alt="" />
+              <img src="/icons/save.png" alt="" aria-hidden="true" />
               <span class="icon" aria-hidden="true"></span>
               Salvar
             </button>
