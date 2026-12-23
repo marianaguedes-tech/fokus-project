@@ -143,3 +143,32 @@
 .start-button--salvar {
   background: var(--linear-botoes);
 }
+
+/*   TABLET (768px)  */
+@media (min-width: 768px) {
+  .timer {
+    width: 588px;
+    height: 415px;
+    margin-top: 64px;
+    padding: 24px 40px ;
+  }
+
+  .timer-list {
+    gap: 16px;
+  }
+
+  .timer-list-type {
+    font-size: var(--text-paragraph);
+    padding: 8px 16px;
+  }
+
+  .cronometro {
+    margin: 32px 0;
+    font-size: 112px;
+  }
+
+  .music {
+    gap: 16px;
+   }
+
+}

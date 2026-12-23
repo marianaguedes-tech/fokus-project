@@ -249,6 +249,7 @@
 /* BOTAO ADICIONAR NOVA TAREFA */
 .add-task-button {
   width: 100%;
+  height: 48px;
   margin-top: 40px;
   padding: 10px 20px;
   border-radius: 32px;
@@ -273,4 +274,77 @@
   height: 24px;
   flex-shrink: 0;
   background: url("/public/icons/Add_lilás.png") center / contain no-repeat;
+}
+
+/*    TABLET (768px)    */
+@media (min-width: 768px) {
+  .tasks {
+    width: 588px;
+    margin: 32px auto 72px;
+    padding: 0;
+  }
+
+  .tasks-progress {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .tasks-progress h2 {
+    margin-top: 0;
+    font-size: var(--text-paragraph);
+  }
+
+  .task-container {
+    justify-content: space-between;
+  }
+
+  .task-container h2 {
+    margin-right: 0;
+    font-size: var(--text-subtitle-large);
+  }
+
+  .task-menu .list {
+    width: 360px;
+    height: 134px;
+    padding: 32px;
+  }
+
+  .menu-button {
+    font-size: var(--text-paragraph);
+  }
+
+  .task-list-item {
+    height: 64px;
+    padding: 18px 20px;
+    gap: 16px;
+  }
+
+  .task-list-description {
+    font-size: var(--text-paragraph);
+  }
+
+  .task-form {
+    padding: 28px 16px;
+  }
+
+  .form-footer {
+    justify-content: flex-end;
+    gap: 24px;
+  }
+
+  .form-footer .form-button:first-child {
+    margin-right: auto;
+  }
+
+  .form-button {
+    font-size: var(--text-paragraph);
+  }
+
+  .add-task-button {
+    height: 64px;
+    padding: 20px;
+  }
 }

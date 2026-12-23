@@ -3,6 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- DESCRICAO DO SITE -->
+    <meta
+      name="description"
+      content="Aplique a técnica Pomodoro com o Fokus: cronômetro de foco, pausas curtas e longas, som ambiente e lista de tarefas para manter a produtividade."
+    />
+
+    <!-- COMPARTILHAMENTO -->
+    <meta
+      property="og:title"
+      content="Fokus — Timer Pomodoro e Gerenciador de Tarefas"
+    />
+    <meta
+      property="og:description"
+      content="Otimize sua produtividade e mergulhe no que importa com cronômetro de foco, pausas e gestão de tarefas."
+    />
+    <meta property="og:type" content="website" />
 
     <!-- FONTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,24 +27,39 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&family=Unbounded:wght@200;400;700&display=swap"
       rel="stylesheet"
     />
+    <meta
+      property="og:image"
+      content="https://marianaguedes-tech.github.io/fokus-project/imagem-foco.png"
+    />
+    <meta
+      property="og:url"
+      content="https://marianaguedes-tech.github.io/fokus-project/"
+    />
 
     <!-- FAVICON -->
     <link rel="icon" href="./public/Favicon-2.png" />
     <!-- CSS -->
     <link rel="stylesheet" href="./src/style.css" />
 
-    <title>Fokus</title>
+    <!-- TITULO -->
+    <title>Fokus — Timer e Gerenciador de Tarefas</title>
   </head>
 
   <body class="page" data-mode="1">
+    <a class="skip-link" href="#conteudo-principal"
+      >Pular para o conteúdo principal</a
+    >
+
     <!-- LOGO -->
     <header>
-      <img src="./public/Logo.png" alt="Logo Fokus" />
+      <a href="#conteudo-principal" aria-label="Fokus — Início">
+        <img src="./public/Logo.png" alt="Logo Fokus" />
+      </a>
     </header>
 
     <main>
       <!-- HERO -->
-      <section class="banner">
+      <section class="banner" aria-labelledby="titulo-hero">
         <h1><span>Otimize sua produtividade,</span> mergulhe no que importa</h1>
 
         <div
@@ -39,14 +70,15 @@
       </section>
 
       <!-- TIMER -->
-      <section class="timer">
-        <div class="timer-list" role="tablist" aria-label="tipo de timer">
+      <section class="timer" aria-label="Cronômetro">
+        <div class="timer-list" role="tablist" aria-label="Tipo de timer">
           <button
             class="timer-list-type timer-list-type--ativo"
             role="tab"
             type="button"
             data-mode="1"
             aria-selected="true"
+            aria-controls="cronometro-display"
           >
             Foco
           </button>
@@ -57,6 +89,7 @@
             type="button"
             data-mode="2"
             aria-selected="false"
+            aria-controls="cronometro-display"
           >
             Descanso curto
           </button>
@@ -67,6 +100,7 @@
             type="button"
             data-mode="3"
             aria-selected="false"
+            aria-controls="cronometro-display"
           >
             Descanso longo
           </button>
@@ -81,11 +115,17 @@
         >
 
         <label class="music">
-          <input class="music__checkbox" type="checkbox" id="toggle-music" />
+          <input
+            class="music__checkbox"
+            type="checkbox"
+            id="toggle-music"
+            role="switch"
+            aria-checked="false"
+          />
           Música
         </label>
 
-        <button class="start-button">
+        <button class="start-button" aria-label="Começar cronômetro">
           <img class="button-icon" src="./public/icons/play_arrow.png" alt="" />
 
           <span class="button-text">Começar</span>
@@ -110,7 +150,7 @@
               <span class="icon" aria-hidden="true"></span>
             </summary>
 
-            <ul class="list" role="menu">
+            <ul class="list" role="menu" aria-label="Ações da lista de tarefas">
               <li class="task-menu-item" role="none">
                 <button type="button" class="menu-button" role="menuitem">
                   <img src="./public/icons/check.png" alt="" />
@@ -131,46 +171,74 @@
         </div>
 
         <!-- TOPICOS DE TAREFA  -->
-        <ul class="task-list">
+        <ul class="task-list" aria-label="Tarefas cadastradas">
           <li class="task-list-item task-list-item--complete">
-            <button type="button" class="task-list-status" aria-pressed="true">
+            <button
+              type="button"
+              class="task-list-status"
+              aria-pressed="true"
+              aria-label="Marcar 'Tarefa concluída' como pendente"
+            >
               <span class="icon" aria-hidden="true"></span>
             </button>
 
             <p class="task-list-description">Tarefa concluída</p>
 
-            <button type="button" class="task-list-edit">
+            <button
+              type="button"
+              class="task-list-edit"
+              aria-label="Editar tarefa: Tarefa concluída"
+              title="Editar tarefa"
+            >
               <span class="icon-task" aria-hidden="true"></span>
             </button>
           </li>
 
           <li class="task-list-item">
-            <button type="button" class="task-list-status" aria-pressed="false">
+            <button
+              type="button"
+              class="task-list-status"
+              aria-pressed="false"
+              aria-label="Marcar 'Tarefa pendente' como concluída"
+            >
               <span class="icon" aria-hidden="true"></span>
             </button>
 
             <p class="task-list-description">Tarefa pendente</p>
 
-            <button type="button" class="task-list-edit">
+            <button
+              type="button"
+              class="task-list-edit"
+              aria-label="Editar tarefa: Tarefa pendente"
+              title="Editar tarefa"
+            >
               <span class="icon" aria-hidden="true"></span>
             </button>
           </li>
 
-          <li class="task-list-item">
+          <li
+            class="task-list-item"
+            aria-label="Marcar 'Tarefa pendente' como concluída"
+          >
             <button type="button" class="task-list-status" aria-pressed="false">
               <span class="icon" aria-hidden="true"></span>
             </button>
 
             <p class="task-list-description">Tarefa pendente</p>
 
-            <button type="button" class="task-list-edit">
+            <button
+              type="button"
+              class="task-list-edit"
+              aria-label="Editar tarefa: Tarefa pendente"
+              title="Editar tarefa"
+            >
               <span class="icon" aria-hidden="true"></span>
             </button>
           </li>
         </ul>
 
         <!-- FORMULARIO PARA ADICIONAR UMA TAREFA  -->
-        <form class="task-form">
+        <form class="task-form" aria-label="Formulário de tarefa">
           <label class="form-label" for="task-input">Adicionando tarefa</label>
 
           <textarea
@@ -182,19 +250,31 @@
           ></textarea>
 
           <div class="form-footer">
-            <button type="button" class="form-button">
+            <button
+              type="button"
+              class="form-button"
+              aria-label="Deletar tarefa"
+            >
               <img src="/public/icons/delete_outline.png" alt="" />
               <span class="icon" aria-hidden="true"></span>
               Deletar
             </button>
 
-            <button type="button" class="form-button">
+            <button
+              type="button"
+              class="form-button"
+              aria-label="Cancelar edição ou adição de tarefa"
+            >
               <img src="/public/icons/close.png" alt="" />
               <span class="icon" aria-hidden="true"></span>
               Cancelar
             </button>
 
-            <button type="submit" class="form-button form-button--confirm">
+            <button
+              type="submit"
+              class="form-button form-button--confirm"
+              aria-label="Salvar tarefa"
+            >
               <img src="/public/icons/save.png" alt="" />
               <span class="icon" aria-hidden="true"></span>
               Salvar
@@ -208,6 +288,14 @@
         </button>
       </section>
     </main>
+
+    <footer>
+      <p>
+        Projeto fictício sem fins comerciais.
+        <br />
+        Desenvolvido para fins de estudo a partir do desafio da Alura.
+      </p>
+    </footer>
 
     <script type="module" src="/src/main.js"></script>
   </body>

@@ -38,13 +38,72 @@ h1 span {
 }
 
 body.page[data-mode="1"] .banner-img {
-background-image: url("../public/imagem-foco.png");
-} 
+  background-image: url("../public/imagem-foco.png");
+}
 
 body.page[data-mode="2"] .banner-img {
-background-image: url("../public/imagem-descanso-curto.png");
-} 
+  background-image: url("../public/imagem-descanso-curto.png");
+}
 
 body.page[data-mode="3"] .banner-img {
-background-image: url("../public/imagem-descanso-longo.png");
-} 
+  background-image: url("../public/imagem-descanso-longo.png");
+}
+
+/*   TABLET (768px)   */
+@media (min-width: 768px) {
+  header img {
+    width: 180px;
+    height: 46px;
+    margin: 48px auto;
+  }
+
+  .banner {
+    max-width: 680px;
+    margin: 0 auto;
+    gap: 32px;
+    padding: 0 32px;
+  }
+
+  h1 {
+    padding: 16px 140px;
+    font-size: var(--text-heading-large);
+  }
+
+  .banner-img {
+    width: 422px;
+    height: 408px;
+  }
+}
+
+/*    DESKTOP (1440px) */
+@media (min-width: 1440px) {
+  header img {
+    margin: 56px auto 40px;
+  }
+
+  .banner {
+ display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    gap: 48px;
+    padding: 0 24px;
+  }
+
+  h1 {
+    flex: 1;
+    padding: 0;
+    font-size: var(--text-heading-large);
+    text-align: left;
+  }
+
+  .banner-img {
+    flex-shrink: 0;
+    width: 484px;
+    height: 406px;
+    margin: 0;
+  }
+}
