@@ -1,8 +1,47 @@
 const form = document.querySelector(".task-form");
 const toDoList = document.querySelector(".task-list");
 
-const toDos = [];
+// MENU LIMPAR TASK
+const menuTask = document.querySelector(".task-menu");
+const menuButtons = document.querySelectorAll(".task-menu .menu-button");
 
+// BOTAO LIMPAR CONCLIDA
+const clearCompleted = menuButtons[0];
+// BOTAO LIMPAR TODAS
+const clearAll = menuButtons[1];
+
+let toDos = [];
+
+// FUNCAO DO MENU
+function closeTaskMenu() {
+  if (menuTask) {
+    menuTask.open = false;
+  }
+}
+
+if (clearCompleted) {
+  clearCompleted.addEventListener("click", () => {
+    const completedItems = toDoList.querySelectorAll(
+      ".task-list-item--complete",
+    );
+
+    completedItems.forEach((item) => {
+      item.remove();
+    });
+
+    closeTaskMenu();
+  });
+}
+
+if (clearAll) {
+  clearAll.addEventListener("click", () => {
+    toDoList.innerHTML = "";
+
+    closeTaskMenu();
+  });
+}
+
+// FUNCAO ATIVA O FORMULARIO
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -22,11 +61,9 @@ form.addEventListener("submit", (event) => {
 
   // Limpa o campo preenchido
   form.reset();
-
-  console.log(toDos);
 });
 
-// ADICIONA TASK A LISTA
+// FUNCAO ADICIONA TASK A LISTA
 function renderToDo(toDo) {
   const taskList = document.createElement("li");
 
