@@ -147,7 +147,7 @@
   filter: brightness(1.05);
 }
 
-.start-button:focus:not(:focus-visible) {
+.start-button:focus {
   outline: none;
   box-shadow: none;
 }
