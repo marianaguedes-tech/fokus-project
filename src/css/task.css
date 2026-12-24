@@ -199,6 +199,11 @@
   gap: 32px;
 }
 
+.task-form[hidden],
+.add-task-button[hidden] {
+  display: none;
+}
+
 .form-label {
   font-family: var(--font-unbounded);
   font-size: var(--text-subtitle);
