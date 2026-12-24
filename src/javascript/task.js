@@ -1,33 +1,60 @@
 const form = document.querySelector(".task-form");
+const formLabel = document.querySelector(".form-label");
+const toDoText = document.querySelector("#task-input");
 const toDoList = document.querySelector(".task-list");
 
 // MENU LIMPAR TASK
 const menuTask = document.querySelector(".task-menu");
 const menuButtons = document.querySelectorAll(".task-menu .menu-button");
 
-// BOTAO LIMPAR CONCLIDA
+// BOTAO LIMPAR CONCLUIDA
 const clearCompleted = menuButtons[0];
 // BOTAO LIMPAR TODAS
 const clearAll = menuButtons[1];
 
-// ADICONAR NOVA TASK
+// ADICIONAR NOVA TASK
 const buttonAddTask = document.querySelector(".add-task-button");
 const buttonCancel = document.querySelector("#form-btn-cancel");
 
 let toDos = [];
+let editingToDo = null;
+let editingTaskElement = null;
 
-//FUNCAO DO BOTAO ADICONAR NOVA TASK
+// FUNCAO DO BOTAO ADICIONAR NOVA TASK
 function toggleForm() {
   form.hidden = !form.hidden;
   buttonAddTask.hidden = !buttonAddTask.hidden;
 }
 
-buttonAddTask.addEventListener("click", toggleForm);
+function resetFrom() {
+  form.reset();
+  formLabel.textContent = "Adicionando tarefa";
+  editingToDo = null;
+  editingTaskElement = null;
+}
 
-//BOTAO CANCELAR
+function hasTaskToEdit() {
+  if (editingToDo === null) {
+    return false;
+  }
+
+  if (editingTaskElement === null) {
+    return false;
+  }
+
+  return true;
+}
+
+buttonAddTask.addEventListener("click", () => {
+  resetFrom();
+  toggleForm();
+  toDoText.focus();
+});
+
+// BOTAO CANCELAR
 buttonCancel.addEventListener("click", () => {
   toggleForm();
-  form.reset();
+  resetFrom();
 });
 
 // FUNCAO DO MENU
@@ -59,26 +86,66 @@ if (clearAll) {
   });
 }
 
-// FUNCAO ATIVA O FORMULARIO
+function getStatusLabel(toDo) {
+  if (toDo.completed) {
+    return `Marcar '${toDo.description}' como pendente`;
+  }
+
+  return `Marcar '${toDo.description}' como concluída`;
+}
+
+function updateTaskElement(taskElement, toDo) {
+  const taskName = taskElement.querySelector(".task-list-description");
+  const editBtn = taskElement.querySelector(".task-list-edit");
+  const statusBtn = taskElement.querySelector(".task-list-status");
+
+  if (taskName) {
+    taskName.textContent = toDo.description;
+  }
+
+  if (editBtn) {
+    editBtn.setAttribute("aria-label", `Editar tarefa: ${toDo.description}`);
+  }
+
+  if (statusBtn) {
+    statusBtn.setAttribute("aria-label", getStatusLabel(toDo));
+  }
+}
+
+// LISTA DE TAREFA
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const formData = new FormData(form);
 
-  const toDo = {
-    id: Date.now(),
-    description: formData.get("task"),
-    completed: false,
-  };
+  let description = "";
 
-  const list = renderToDo(toDo);
+  if (formData.get("task")) {
+    description = formData.get("task").trim();
+  }
 
-  toDoList.appendChild(list);
+  if (!description) {
+    return;
+  }
 
-  toDos.push(toDo);
+  if (hasTaskToEdit()) {
+    editingToDo.description = description;
+    updateTaskElement(editingTaskElement, editingToDo);
+  } else {
+    const newToDo = {
+      id: Date.now(),
+      description,
+      completed: false,
+    };
+
+    const taskElement = renderToDo(newToDo);
+    toDoList.appendChild(taskElement);
+    toDos.push(newToDo);
+  }
 
   // Limpa o campo preenchido
-  form.reset();
+  resetFrom();
+  toggleForm();
 });
 
 // FUNCAO ADICIONA TASK A LISTA
@@ -95,17 +162,14 @@ function renderToDo(toDo) {
   const statusList = document.createElement("button");
   statusList.type = "button";
   statusList.classList.add("task-list-status");
-  statusList.setAttribute("aria-pressed", toDo.completed);
-  statusList.setAttribute(
-    "aria-label",
-    toDo.completed
-      ? `Marcar '${toDo.description}' como pendente`
-      : `Marcar '${toDo.description}' como concluída`,
-  );
+  statusList.setAttribute("aria-pressed", String(toDo.completed));
+  statusList.setAttribute("aria-label", getStatusLabel(toDo));
 
   statusList.addEventListener("click", () => {
     toDo.completed = !toDo.completed;
-    taskList.classList.toggle("task-list-item--complete");
+    taskList.classList.toggle("task-list-item--complete", toDo.completed);
+    statusList.setAttribute("aria-pressed", String(toDo.completed));
+    statusList.setAttribute("aria-label", getStatusLabel(toDo));
   });
 
   // ICONE DO BOTAO
@@ -128,6 +192,19 @@ function renderToDo(toDo) {
   editButton.type = "button";
   editButton.classList.add("task-list-edit");
   editButton.setAttribute("aria-label", `Editar tarefa: ${toDo.description}`);
+
+  editButton.addEventListener("click", () => {
+    editingToDo = toDo;
+    editingTaskElement = taskList;
+
+    if (form.hidden) {
+      toggleForm();
+    }
+
+    formLabel.textContent = "Editando tarefa";
+    toDoText.value = toDo.description;
+    toDoText.focus();
+  });
 
   // ICONE DO BOTAO EDITAR
   const editIcon = document.createElement("span");
