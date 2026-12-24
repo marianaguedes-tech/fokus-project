@@ -103,6 +103,11 @@ function renderToDo(toDo) {
       : `Marcar '${toDo.description}' como concluída`,
   );
 
+  statusList.addEventListener("click", () => {
+    toDo.completed = !toDo.completed;
+    taskList.classList.toggle("task-list-item--complete");
+  });
+
   // ICONE DO BOTAO
   const statusIcon = document.createElement("span");
   statusIcon.classList.add("icon");
