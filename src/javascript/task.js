@@ -10,7 +10,25 @@ const clearCompleted = menuButtons[0];
 // BOTAO LIMPAR TODAS
 const clearAll = menuButtons[1];
 
+// ADICONAR NOVA TASK
+const buttonAddTask = document.querySelector(".add-task-button");
+const buttonCancel = document.querySelector("#form-btn-cancel");
+
 let toDos = [];
+
+//FUNCAO DO BOTAO ADICONAR NOVA TASK
+function toggleForm() {
+  form.hidden = !form.hidden;
+  buttonAddTask.hidden = !buttonAddTask.hidden;
+}
+
+buttonAddTask.addEventListener("click", toggleForm);
+
+//BOTAO CANCELAR
+buttonCancel.addEventListener("click", () => {
+  toggleForm();
+  form.reset();
+});
 
 // FUNCAO DO MENU
 function closeTaskMenu() {

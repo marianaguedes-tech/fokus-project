@@ -184,7 +184,7 @@
         <ul class="task-list" aria-label="Tarefas cadastradas"></ul>
 
         <!-- FORMULARIO PARA ADICIONAR UMA TAREFA  -->
-        <form class="task-form" aria-label="Formulário de tarefa">
+        <form class="task-form" hidden aria-label="Formulário de tarefa">
           <label class="form-label" for="task-input">Adicionando tarefa</label>
 
           <textarea
@@ -209,6 +209,7 @@
             <button
               type="button"
               class="form-button"
+              id="form-btn-cancel"
               aria-label="Cancelar edição ou adição de tarefa"
             >
               <img src="/icons/close.png" alt="" aria-hidden="true" />
