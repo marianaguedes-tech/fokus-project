@@ -125,12 +125,32 @@
   font-weight: 600;
   line-height: var(--height-texto);
   cursor: pointer;
+   outline: none;
   transition:
     border-color 0.2s ease,
+    outline-color 0.2s ease,
     filter 0.2s ease,
     transform 0.15s ease;
+   
 }
 
+
+.start-button:hover {
+  border-color: var(--cor-azul-profundo);
+  outline: 2px solid var(--cor-branco);
+  filter: brightness(1.05);
+}
+
+.start-button:focus-visible {
+  border-color: var(--cor-azul-profundo);
+  outline: 2px solid var(--cor-branco);
+  filter: brightness(1.05);
+}
+
+.start-button:focus {
+  outline: none;
+  box-shadow: none;
+}
 .button-icon {
   width: 24px;
   height: 16px;
