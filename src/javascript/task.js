@@ -1,3 +1,4 @@
+// ELEMENTOS PRINCIPAIS DO FORMULÁRIO E DA LISTA DE TAREFAS
 const form = document.querySelector(".task-form");
 const formLabel = document.querySelector(".form-label");
 const toDoText = document.querySelector("#task-input");
@@ -12,7 +13,7 @@ const clearCompleted = menuButtons[0];
 // BOTAO LIMPAR TODAS
 const clearAll = menuButtons[1];
 
-// ADICIONAR NOVA TASK
+// BOTÕES DE ABRIR E CANCELAR O FORMULÁRIO
 const buttonAddTask = document.querySelector(".add-task-button");
 const buttonCancel = document.querySelector("#form-btn-cancel");
 
@@ -26,6 +27,7 @@ function toggleForm() {
   buttonAddTask.hidden = !buttonAddTask.hidden;
 }
 
+// LIMPA O FORMULÁRIO
 function resetFrom() {
   form.reset();
   formLabel.textContent = "Adicionando tarefa";
@@ -33,6 +35,7 @@ function resetFrom() {
   editingTaskElement = null;
 }
 
+// INDICA SE HÁ UMA TAREFA
 function hasTaskToEdit() {
   if (editingToDo === null) {
     return false;
@@ -45,6 +48,7 @@ function hasTaskToEdit() {
   return true;
 }
 
+// ABRE O FORMULÁRIO EM MODO DE CRIAÇÃO
 buttonAddTask.addEventListener("click", () => {
   resetFrom();
   toggleForm();
@@ -64,6 +68,7 @@ function closeTaskMenu() {
   }
 }
 
+// REMOVE APENAS OS ITENS MARCADOS COMO CONCLUÍDOS
 if (clearCompleted) {
   clearCompleted.addEventListener("click", () => {
     const completedItems = toDoList.querySelectorAll(
@@ -78,6 +83,7 @@ if (clearCompleted) {
   });
 }
 
+// REMOVE TODAS AS TAREFAS DA LISTA
 if (clearAll) {
   clearAll.addEventListener("click", () => {
     toDoList.innerHTML = "";
@@ -86,6 +92,7 @@ if (clearAll) {
   });
 }
 
+// RETORNA O TEXTO DE ACESSIBILIDADE
 function getStatusLabel(toDo) {
   if (toDo.completed) {
     return `Marcar '${toDo.description}' como pendente`;
@@ -94,6 +101,7 @@ function getStatusLabel(toDo) {
   return `Marcar '${toDo.description}' como concluída`;
 }
 
+// ATUALIZA O TEXTO VISÍVEL
 function updateTaskElement(taskElement, toDo) {
   const taskName = taskElement.querySelector(".task-list-description");
   const editBtn = taskElement.querySelector(".task-list-edit");
@@ -124,14 +132,17 @@ form.addEventListener("submit", (event) => {
     description = formData.get("task").trim();
   }
 
+  // IGNORA ENVIOS VAZIOS
   if (!description) {
     return;
   }
 
+  // MANTÉM O ITEM EXISTENTE E ATUALIZA APENAS O NOME
   if (hasTaskToEdit()) {
     editingToDo.description = description;
     updateTaskElement(editingTaskElement, editingToDo);
   } else {
+    // CRIA UM NOVO OBJETO DE TAREFA
     const newToDo = {
       id: Date.now(),
       description,
@@ -143,7 +154,7 @@ form.addEventListener("submit", (event) => {
     toDos.push(newToDo);
   }
 
-  // Limpa o campo preenchido
+  // LIMPA O CAMPO PREENCHIDO
   resetFrom();
   toggleForm();
 });
