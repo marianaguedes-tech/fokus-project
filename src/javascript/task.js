@@ -13,9 +13,10 @@ const clearCompleted = menuButtons[0];
 // BOTAO LIMPAR TODAS
 const clearAll = menuButtons[1];
 
-// BOTÕES DE ABRIR E CANCELAR O FORMULÁRIO
+// BOTÕES DE ABRIR, CANCELAR E DELETAR O FORMULÁRIO
 const buttonAddTask = document.querySelector(".add-task-button");
 const buttonCancel = document.querySelector("#form-btn-cancel");
+const buttonDelete = document.querySelector("#form-btn-delete");
 
 let toDos = [];
 let editingToDo = null;
@@ -28,11 +29,12 @@ function toggleForm() {
 }
 
 // LIMPA O FORMULÁRIO
-function resetFrom() {
+function resetForm() {
   form.reset();
   formLabel.textContent = "Adicionando tarefa";
   editingToDo = null;
   editingTaskElement = null;
+  buttonDelete.hidden = true;
 }
 
 // INDICA SE HÁ UMA TAREFA
@@ -50,7 +52,7 @@ function hasTaskToEdit() {
 
 // ABRE O FORMULÁRIO EM MODO DE CRIAÇÃO
 buttonAddTask.addEventListener("click", () => {
-  resetFrom();
+  resetForm();
   toggleForm();
   toDoText.focus();
 });
@@ -58,7 +60,20 @@ buttonAddTask.addEventListener("click", () => {
 // BOTAO CANCELAR
 buttonCancel.addEventListener("click", () => {
   toggleForm();
-  resetFrom();
+  resetForm();
+});
+
+//BOTAO DELETAR
+buttonDelete.addEventListener("click", () => {
+  if (editingToDo) {
+    toDos = toDos.filter((t) => t !== editingToDo);
+  }
+
+  if (editingTaskElement) {
+    editingTaskElement.remove();
+  }
+  resetForm();
+  toggleForm();
 });
 
 // FUNCAO DO MENU
@@ -155,7 +170,7 @@ form.addEventListener("submit", (event) => {
   }
 
   // LIMPA O CAMPO PREENCHIDO
-  resetFrom();
+  resetForm();
   toggleForm();
 });
 
@@ -212,6 +227,7 @@ function renderToDo(toDo) {
       toggleForm();
     }
 
+    buttonDelete.hidden = false;
     formLabel.textContent = "Editando tarefa";
     toDoText.value = toDo.description;
     toDoText.focus();
