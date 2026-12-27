@@ -31,22 +31,22 @@ h1 span {
   margin: 0 auto;
   width: 316px;
   height: 266px;
-  background-image: url("/public/imagem-foco.png");
+  background-image: url("/imagem-foco.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
 }
 
 body.page[data-mode="1"] .banner-img {
-  background-image: url("../public/imagem-foco.png");
+  background-image: url("/imagem-foco.png");
 }
 
 body.page[data-mode="2"] .banner-img {
-  background-image: url("../public/imagem-descanso-curto.png");
+  background-image: url("/imagem-descanso-curto.png");
 }
 
 body.page[data-mode="3"] .banner-img {
-  background-image: url("../public/imagem-descanso-longo.png");
+  background-image: url("/imagem-descanso-longo.png");
 }
 
 /*   TABLET (768px)   */
@@ -65,7 +65,7 @@ body.page[data-mode="3"] .banner-img {
   }
 
   h1 {
-       font-size: var(--text-heading-large);
+    font-size: var(--text-heading-large);
   }
 
   .banner-img {
@@ -81,7 +81,7 @@ body.page[data-mode="3"] .banner-img {
   }
 
   .banner {
- display: flex;
+    display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
@@ -93,7 +93,7 @@ body.page[data-mode="3"] .banner-img {
   }
 
   h1 {
-      flex: 1;
+    flex: 1;
     padding: 0;
     text-align: left;
   }
