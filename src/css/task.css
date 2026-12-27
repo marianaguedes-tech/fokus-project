@@ -263,6 +263,10 @@
   color: var(--cor-branco);
 }
 
+#form-btn-delete[hidden] {
+  display: none;
+}
+
 /* BOTAO ADICIONAR NOVA TAREFA */
 .add-task-button {
   width: 100%;
