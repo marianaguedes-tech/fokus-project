@@ -8,9 +8,8 @@ const toDoList = document.querySelector(".task-list");
 const menuTask = document.querySelector(".task-menu");
 const menuButtons = document.querySelectorAll(".task-menu .menu-button");
 
-// BOTAO LIMPAR CONCLUIDA
+// BOTAO DO MENU LIMPAR CONCLUIDA E LIMPAR TODAS
 const clearCompleted = menuButtons[0];
-// BOTAO LIMPAR TODAS
 const clearAll = menuButtons[1];
 
 // BOTÕES DE ABRIR, CANCELAR E DELETAR O FORMULÁRIO
@@ -18,7 +17,38 @@ const buttonAddTask = document.querySelector(".add-task-button");
 const buttonCancel = document.querySelector("#form-btn-cancel");
 const buttonDelete = document.querySelector("#form-btn-delete");
 
-let toDos = [];
+// CHAVE USADA NO LOCALSTORAGE PARA SALVAR AS TAREFAS
+const STORAGE_KEY = "fokus_todos";
+
+// SALVA O ARRAY DE TAREFAS NO LOCALSTORAGE
+function saveToDos() {
+  const data = JSON.stringify(toDos);
+  localStorage.setItem(STORAGE_KEY, data);
+}
+
+// CARREGA AS TAREFAS SALVAS OU RETORNA ARRAY VAZIO
+function loadToDos() {
+  const savedData = localStorage.getItem(STORAGE_KEY);
+
+  if (!savedData) {
+    return [];
+  }
+
+  try {
+    const parsed = JSON.parse(savedData);
+
+    if (Array.isArray(parsed)) {
+      return parsed;
+    }
+
+    return [];
+  } catch (error) {
+    return [];
+  }
+}
+
+// ESTADO DAS TAREFAS E DO ITEM ATUALMENTE EM EDIÇÃO
+let toDos = loadToDos();
 let editingToDo = null;
 let editingTaskElement = null;
 
@@ -63,15 +93,17 @@ buttonCancel.addEventListener("click", () => {
   resetForm();
 });
 
-//BOTAO DELETAR
+// BOTAO DELETAR
 buttonDelete.addEventListener("click", () => {
   if (editingToDo) {
     toDos = toDos.filter((t) => t !== editingToDo);
+    saveToDos();
   }
 
   if (editingTaskElement) {
     editingTaskElement.remove();
   }
+
   resetForm();
   toggleForm();
 });
@@ -94,6 +126,9 @@ if (clearCompleted) {
       item.remove();
     });
 
+    toDos = toDos.filter((toDo) => !toDo.completed);
+    saveToDos();
+
     closeTaskMenu();
   });
 }
@@ -103,6 +138,8 @@ if (clearAll) {
   clearAll.addEventListener("click", () => {
     toDoList.innerHTML = "";
 
+    toDos = [];
+    saveToDos();
     closeTaskMenu();
   });
 }
@@ -156,6 +193,7 @@ form.addEventListener("submit", (event) => {
   if (hasTaskToEdit()) {
     editingToDo.description = description;
     updateTaskElement(editingTaskElement, editingToDo);
+    saveToDos();
   } else {
     // CRIA UM NOVO OBJETO DE TAREFA
     const newToDo = {
@@ -167,6 +205,7 @@ form.addEventListener("submit", (event) => {
     const taskElement = renderToDo(newToDo);
     toDoList.appendChild(taskElement);
     toDos.push(newToDo);
+    saveToDos();
   }
 
   // LIMPA O CAMPO PREENCHIDO
@@ -196,6 +235,7 @@ function renderToDo(toDo) {
     taskList.classList.toggle("task-list-item--complete", toDo.completed);
     statusList.setAttribute("aria-pressed", String(toDo.completed));
     statusList.setAttribute("aria-label", getStatusLabel(toDo));
+    saveToDos();
   });
 
   // ICONE DO BOTAO
