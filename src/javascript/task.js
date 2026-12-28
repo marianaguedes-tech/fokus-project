@@ -47,10 +47,52 @@ function loadToDos() {
   }
 }
 
-// ESTADO DAS TAREFAS E DO ITEM ATUALMENTE EM EDIÇÃO
+// ESTADO DAS TAREFAS, ITEM EM EDIÇÃO E TAREFA ATIVA NO TIMER
 let toDos = loadToDos();
 let editingToDo = null;
 let editingTaskElement = null;
+let activeToDo = null;
+
+// AVISA O TIMER SOBRE A TAREFA SELECIONADA
+function notifyActiveTask() {
+  let id = null;
+  let description = "";
+
+  if (activeToDo !== null) {
+    id = activeToDo.id;
+    description = activeToDo.description;
+  }
+
+  document.dispatchEvent(
+    new CustomEvent("fokus:task-selected", {
+      detail: {
+        id: id,
+        description: description,
+      },
+    }),
+  );
+}
+
+// ATUALIZA O DESTAQUE VISUAL DA TAREFA SELECIONADA NA LISTA
+function syncActiveTaskHighlight() {
+  const allItems = toDoList.querySelectorAll(".task-list-item");
+
+  allItems.forEach((item) => {
+    item.classList.remove("task-list-item--active");
+  });
+
+  if (activeToDo === null) {
+    return;
+  }
+
+  const activeItem = toDoList.querySelector(
+    `.task-list-item[data-task-id="${activeToDo.id}"]`,
+  );
+
+  if (activeItem !== null) {
+    activeItem.classList.add("task-list-item--active");
+  }
+}
 
 // FUNCAO DO BOTAO ADICIONAR NOVA TASK
 function toggleForm() {
@@ -93,20 +135,46 @@ buttonCancel.addEventListener("click", () => {
   resetForm();
 });
 
+// VERIFICA SE A TAREFA EM EDIÇÃO É A MESMA SELECIONADA NO TIMER
+function isEditingActiveTask() {
+  if (activeToDo === null) {
+    return false;
+  }
+
+  if (editingToDo === null) {
+    return false;
+  }
+
+  if (activeToDo !== editingToDo) {
+    return false;
+  }
+
+  return true;
+}
+
 // BOTAO DELETAR
-buttonDelete.addEventListener("click", () => {
-  if (editingToDo) {
-    toDos = toDos.filter((t) => t !== editingToDo);
+function handleDeleteClick() {
+  const deletingActiveTask = isEditingActiveTask();
+
+  if (editingToDo !== null) {
+    toDos = toDos.filter((task) => task !== editingToDo);
     saveToDos();
   }
 
-  if (editingTaskElement) {
+  if (editingTaskElement !== null) {
     editingTaskElement.remove();
+  }
+
+  if (deletingActiveTask === true) {
+    activeToDo = null;
+    notifyActiveTask();
   }
 
   resetForm();
   toggleForm();
-});
+}
+
+buttonDelete.addEventListener("click", handleDeleteClick);
 
 // FUNCAO DO MENU
 function closeTaskMenu() {
@@ -115,22 +183,42 @@ function closeTaskMenu() {
   }
 }
 
+// VERIFICA SE A TAREFA ATIVA NO TIMER ESTÁ CONCLUÍDA
+function isActiveTaskCompleted() {
+  if (activeToDo === null) {
+    return false;
+  }
+
+  if (activeToDo.completed === false) {
+    return false;
+  }
+
+  return true;
+}
+
 // REMOVE APENAS OS ITENS MARCADOS COMO CONCLUÍDOS
-if (clearCompleted) {
-  clearCompleted.addEventListener("click", () => {
-    const completedItems = toDoList.querySelectorAll(
-      ".task-list-item--complete",
-    );
+function handleClearCompletedClick() {
+  const activeWasCompleted = isActiveTaskCompleted();
 
-    completedItems.forEach((item) => {
-      item.remove();
-    });
+  const completedItems = toDoList.querySelectorAll(".task-list-item--complete");
 
-    toDos = toDos.filter((toDo) => !toDo.completed);
-    saveToDos();
-
-    closeTaskMenu();
+  completedItems.forEach((item) => {
+    item.remove();
   });
+
+  toDos = toDos.filter((toDo) => toDo.completed === false);
+  saveToDos();
+
+  if (activeWasCompleted === true) {
+    activeToDo = null;
+    notifyActiveTask();
+  }
+
+  closeTaskMenu();
+}
+
+if (clearCompleted !== null) {
+  clearCompleted.addEventListener("click", handleClearCompletedClick);
 }
 
 // REMOVE TODAS AS TAREFAS DA LISTA
@@ -139,7 +227,10 @@ if (clearAll) {
     toDoList.innerHTML = "";
 
     toDos = [];
+    activeToDo = null;
     saveToDos();
+
+    document.dispatchEvent(new CustomEvent("fokus:tasks-cleared"));
     closeTaskMenu();
   });
 }
@@ -194,6 +285,10 @@ form.addEventListener("submit", (event) => {
     editingToDo.description = description;
     updateTaskElement(editingTaskElement, editingToDo);
     saveToDos();
+
+    if (activeToDo === editingToDo) {
+      notifyActiveTask();
+    }
   } else {
     // CRIA UM NOVO OBJETO DE TAREFA
     const newToDo = {
@@ -213,15 +308,47 @@ form.addEventListener("submit", (event) => {
   toggleForm();
 });
 
-// FUNCAO ADICIONA TASK A LISTA
+// VERIFICA SE A TAREFA É A MESMA SELECIONADA NO TIMER
+function isActiveTask(toDo) {
+  if (activeToDo === null) {
+    return false;
+  }
+
+  if (activeToDo.id !== toDo.id) {
+    return false;
+  }
+
+  return true;
+}
+
+// FUNCAO CRIA O ELEMENTO LI DA TASK
 function renderToDo(toDo) {
   const taskList = document.createElement("li");
 
   // ESTRUTURA DA TASK
   taskList.classList.add("task-list-item");
-  if (toDo.completed) {
+  taskList.dataset.taskId = String(toDo.id);
+
+  if (toDo.completed === true) {
     taskList.classList.add("task-list-item--complete");
   }
+
+  if (isActiveTask(toDo) === true) {
+    taskList.classList.add("task-list-item--active");
+  }
+
+  // SELECIONA A TAREFA AO CLICAR NO ITEM (SEM CONFLITAR COM OS BOTÕES)
+  taskList.addEventListener("click", (event) => {
+    const clickedButton = event.target.closest("button");
+
+    if (clickedButton !== null) {
+      return;
+    }
+
+    activeToDo = toDo;
+    syncActiveTaskHighlight();
+    notifyActiveTask();
+  });
 
   // BOTAO DE STATUS
   const statusList = document.createElement("button");
