@@ -10,23 +10,34 @@ const context = {
   3: LONG_REST_TIMER,
 };
 
-// APLICANDO FUNCAO AS CLASS DO HTML
+// ELEMENTOS DO CRONÔMETRO E DA TAREFA EM ANDAMENTO
 const timerDisplay = document.querySelector(".cronometro");
 const button = document.querySelector(".start-button");
 const iconButton = document.querySelector(".button-icon");
 const buttonText = document.querySelector(".button-text");
+const activeTaskHeading = document.querySelector(".tasks-progress h2");
 
 // MUSICA QUANDO TERMINA O CRONOMETRO
-const music = new Audio("/sounds/Press play.mp3");
+const music = new Audio("public/sounds/Press play.mp3");
 
-// CONTROLE DO ESTADO DO TIMER
+// ESTADO DO TIMER E DA TAREFA VINCULADA
 let isRunning = false;
 let currentMode = "1";
 let seconds = FOCUS_TIMER;
 let endTimeMs = null;
 let intervalId = null;
+let activeTaskTitle = "Nome da tarefa em andamento";
 
-// ALTERA OS MINUTOS DE ACORDO COM OS MODOS
+// ATUALIZA O TEXTO DE TAREFA EM ANDAMENTO NO HTML
+function updateActiveTaskLabel() {
+  if (activeTaskHeading === null) {
+    return;
+  }
+
+  activeTaskHeading.textContent = activeTaskTitle;
+}
+
+// FORMATA SEGUNDOS EM MM:SS
 function formatTimer(totalSeconds) {
   const safeSeconds = Math.max(0, Math.floor(totalSeconds));
   const date = new Date(safeSeconds * 1000);
@@ -43,6 +54,20 @@ function updateDisplay() {
   if (timerDisplay !== null) {
     timerDisplay.textContent = formatTimer(seconds);
   }
+}
+
+// AVISA OUTROS MÓDULOS SOBRE O ESTADO ATUAL DO CICLO
+function dispatchTimerState() {
+  document.dispatchEvent(
+    new CustomEvent("fokus:timer-state", {
+      detail: {
+        mode: currentMode,
+        isRunning: isRunning,
+        seconds: seconds,
+        activeTaskTitle: activeTaskTitle,
+      },
+    }),
+  );
 }
 
 // CALCULA O TEMPO RESTANTE A PARTIR DO HORARIO FINAL
@@ -77,8 +102,8 @@ function tickTimer() {
   }
 }
 
-// FUNCAO DO BOTAO COMECAR
-function startTimer() {
+// INICIA O CRONOMETRO GUARDANDO O HORARIO FINAL
+export function startTimer() {
   if (seconds <= 0) {
     seconds = context[currentMode];
   }
@@ -96,11 +121,12 @@ function startTimer() {
   }
 
   updateDisplay();
+  dispatchTimerState();
   intervalId = setInterval(tickTimer, 250);
 }
 
-// FUNCAO DO BOTAO PAUSAR
-function pauseTimer() {
+// PAUSA O CRONOMETRO E GUARDA O QUE FALTOU
+export function pauseTimer() {
   if (isRunning === true) {
     seconds = getRemainingSeconds();
   }
@@ -117,9 +143,10 @@ function pauseTimer() {
   buttonText.textContent = "Começar";
   button.setAttribute("aria-label", "Começar cronômetro");
   updateDisplay();
+  dispatchTimerState();
 }
 
-// RESETA O TIMER PARA O MODO FIXO
+// RESETA O TIMER PARA UM MODO FIXO
 export function resetTimer(mode) {
   currentMode = String(mode);
   pauseTimer();
@@ -131,9 +158,15 @@ export function resetTimer(mode) {
   }
 
   updateDisplay();
+  dispatchTimerState();
 }
 
-// RECALCULA ASSIM QUE O USUARIO VOLTA PARA A ABA
+// REINICIA O CICLO ATUAL MANTENDO O MODO E A TAREFA SELECIONADA
+export function restartTimer() {
+  resetTimer(currentMode);
+}
+
+// RECALCULA ASSIM QUE O UTILIZADOR VOLTA PARA A ABA
 function handleVisibilityChange() {
   if (document.visibilityState !== "visible") {
     return;
@@ -148,7 +181,70 @@ function handleVisibilityChange() {
 
 document.addEventListener("visibilitychange", handleVisibilityChange);
 
-// ALTERA O STATUS DO BOTAO QUANDO CLICADO
+// VERIFICA SE O FOCO ESTÁ EM UM CAMPO DE TEXTO
+function isTypingInField() {
+  if (document.activeElement === null) {
+    return false;
+  }
+
+  const tagName = document.activeElement.tagName;
+
+  if (tagName === "TEXTAREA") {
+    return true;
+  }
+
+  if (tagName === "INPUT") {
+    return true;
+  }
+
+  return false;
+}
+
+// ATALHOS DE TECLADO (ESPAÇO INICIA/PAUSA, R REINICIA)
+function handleKeyDown(event) {
+  if (isTypingInField() === true) {
+    return;
+  }
+
+  if (event.code === "Space") {
+    event.preventDefault();
+
+    if (isRunning === false) {
+      startTimer();
+    } else {
+      pauseTimer();
+    }
+
+    return;
+  }
+
+  if (event.key === "r" || event.key === "R") {
+    restartTimer();
+  }
+}
+
+document.addEventListener("keydown", handleKeyDown);
+
+// RECEBE A TAREFA SELECIONADA PELA LISTA
+document.addEventListener("fokus:task-selected", (event) => {
+  const description = event.detail ? event.detail.description : "";
+
+  if (description) {
+    activeTaskTitle = description;
+  } else {
+    activeTaskTitle = "Nome da tarefa em andamento";
+  }
+
+  updateActiveTaskLabel();
+});
+
+// LIMPA A TAREFA EM ANDAMENTO QUANDO A LISTA É ESVAZIADA
+document.addEventListener("fokus:tasks-cleared", () => {
+  activeTaskTitle = "Nome da tarefa em andamento";
+  updateActiveTaskLabel();
+});
+
+// ALTERNA ENTRE COMECAR E PAUSAR
 button.addEventListener("click", () => {
   if (isRunning === false) {
     startTimer();
@@ -157,4 +253,6 @@ button.addEventListener("click", () => {
   }
 });
 
+// INICIALIZA NO MODO 1
 resetTimer("1");
+updateActiveTaskLabel();

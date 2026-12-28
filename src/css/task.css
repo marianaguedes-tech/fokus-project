@@ -126,6 +126,10 @@
   filter: brightness(1.04);
 }
 
+.task-list-item--active {
+  outline: 2px solid currentColor;
+}
+
 /* ICONE CONCLUIR DA TAREFA  */
 .task-list-status {
   flex-shrink: 0;
