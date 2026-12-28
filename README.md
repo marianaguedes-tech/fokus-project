@@ -88,7 +88,7 @@ Depois, acesse o endereço disponibilizado pelo Vite no terminal.
 Desenvolvido por **Mariana Guedes**.
 
 - **GitHub:** [@marianaguedes-tech](https://github.com/marianaguedes-tech)
-- **LinkedIn:** [Mariana Guedes](https://www.linkedin.com/in/marianaguedes-/)
+- **LinkedIn:** [Mariana Guedes](https://www.linkedin.com/in/mariana-guedes-/)
 
 ---
 
