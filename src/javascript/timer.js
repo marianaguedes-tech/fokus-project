@@ -17,6 +17,9 @@ const iconButton = document.querySelector(".button-icon");
 const buttonText = document.querySelector(".button-text");
 const activeTaskHeading = document.querySelector(".tasks-progress h2");
 
+// TÍTULO ORIGINAL DA ABA PARA RESTAURAR AO PAUSAR OU REINICIAR
+const ORIGINAL_PAGE_TITLE = document.title;
+
 // MUSICA QUANDO TERMINA O CRONOMETRO
 const music = new Audio("public/sounds/Press play.mp3");
 
@@ -49,11 +52,38 @@ function formatTimer(totalSeconds) {
   });
 }
 
-// ATUALIZA O VISOR DO CRONOMETRO
+// RETORNA O RÓTULO CURTO DO MODO ATUAL PARA O TÍTULO DA ABA
+function getModeLabel() {
+  if (currentMode === "2") {
+    return "Pausa curta";
+  }
+
+  if (currentMode === "3") {
+    return "Pausa longa";
+  }
+
+  return "Foco";
+}
+
+// ATUALIZA O TÍTULO DA ABA DURANTE A CONTAGEM OU REPOE O ORIGINAL
+function updatePageTitle() {
+  if (isRunning === false) {
+    document.title = ORIGINAL_PAGE_TITLE;
+    return;
+  }
+
+  const formattedTime = formatTimer(seconds);
+  const modeLabel = getModeLabel();
+  document.title = `${formattedTime} • ${modeLabel} — Fokus`;
+}
+
+// ATUALIZA O VISOR DO CRONOMETRO E O TÍTULO DA ABA
 function updateDisplay() {
   if (timerDisplay !== null) {
     timerDisplay.textContent = formatTimer(seconds);
   }
+
+  updatePageTitle();
 }
 
 // AVISA OUTROS MÓDULOS SOBRE O ESTADO ATUAL DO CICLO
