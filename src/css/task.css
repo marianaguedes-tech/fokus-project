@@ -301,6 +301,19 @@
   background: url("/public/icons/Add_lilás.png") center / contain no-repeat;
 }
 
+/* HOVER E FOCO BRANCO*/
+.add-task-button:hover,
+.add-task-button:focus-visible {
+  border-color: var(--cor-branco);
+  color: var(--cor-branco);
+  background-color: transparent;
+}
+
+.add-task-button:hover .icon,
+.add-task-button:focus-visible .icon {
+  background-image: url("/public/icons/Add_branco.png");
+}
+
 /*    TABLET (768px)    */
 @media (min-width: 768px) {
   .tasks {

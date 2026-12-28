@@ -30,6 +30,37 @@ let seconds = FOCUS_TIMER;
 let endTimeMs = null;
 let intervalId = null;
 let activeTaskTitle = "Nome da tarefa em andamento";
+let hasRequestedNotificationPermission = false;
+
+// VERIFICA SE O NAVEGADOR SUPORTA NOTIFICAÇÕES
+function supportsNotifications() {
+  if ("Notification" in window === false) {
+    return false;
+  }
+
+  return true;
+}
+
+// PEDE PERMISSÃO APENAS QUANDO O USUÁRIO INICIA O TIMER
+function requestNotificationPermissionOnStart() {
+  if (supportsNotifications() === false) {
+    return;
+  }
+
+  if (Notification.permission !== "default") {
+    return;
+  }
+
+  if (hasRequestedNotificationPermission === true) {
+    return;
+  }
+
+  hasRequestedNotificationPermission = true;
+
+  Notification.requestPermission().catch((error) => {
+    console.error(error);
+  });
+}
 
 // ATUALIZA O TEXTO DE TAREFA EM ANDAMENTO NO HTML
 function updateActiveTaskLabel() {
@@ -63,6 +94,40 @@ function getModeLabel() {
   }
 
   return "Foco";
+}
+
+// MONTA O TEXTO DO AVISO COM O MODO E A TAREFA ATIVA
+function buildNotificationBody() {
+  const modeLabel = getModeLabel();
+  const hasTask =
+    activeTaskTitle !== "" && activeTaskTitle !== "Nome da tarefa em andamento";
+
+  if (hasTask === true) {
+    return `${modeLabel} concluído — Tarefa: ${activeTaskTitle}`;
+  }
+
+  return `${modeLabel} concluído. Hora de trocar de ciclo!`;
+}
+
+// DISPARA A NOTIFICAÇÃO DO NAVEGADOR QUANDO O CICLO TERMINA
+function showCompletionNotification() {
+  if (supportsNotifications() === false) {
+    return;
+  }
+
+  if (Notification.permission !== "granted") {
+    return;
+  }
+
+  const notification = new Notification("Fokus", {
+    body: buildNotificationBody(),
+    icon: "/Favicon-2.png",
+  });
+
+  notification.onclick = () => {
+    window.focus();
+    notification.close();
+  };
 }
 
 // ATUALIZA O TÍTULO DA ABA DURANTE A CONTAGEM OU REPOE O ORIGINAL
@@ -119,6 +184,7 @@ function getRemainingSeconds() {
 function finishTimer() {
   pauseTimer();
   resetTimer(currentMode);
+  showCompletionNotification();
   music.play();
 }
 
@@ -140,6 +206,7 @@ export function startTimer() {
 
   endTimeMs = Date.now() + seconds * 1000;
   isRunning = true;
+  requestNotificationPermissionOnStart();
 
   iconButton.src = "/icons/pause.png";
   buttonText.textContent = "Pausar";
